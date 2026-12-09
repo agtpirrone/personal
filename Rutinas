@@ -1,0 +1,8 @@
+Para reemplazar videswo grandes en immich y consservar las metadata (adaptado para videos de iphone) No testeado a fondo.
+exiftool -m -overwrite_original -api QuickTimeUTC=1 -api LargeFileSupport=1 -tagsFromFile "F:\orig\%f.MOV" "-GPSCoordinates<GPSCoordinates" "-GPSLatitude<GPSLatitude" "-GPSLongitude<GPSLongitude" "-Make<Make" "-Model<Model" "-Software<Software" "-CreateDate<CreateDate" "-ModifyDate<ModifyDate" "-TrackCreateDate<TrackCreateDate" "-TrackModifyDate<TrackModifyDate" "-MediaCreateDate<MediaCreateDate" "-MediaModifyDate<MediaModifyDate" "-FileCreateDate<CreateDate" "-FileModifyDate<CreateDate" "F:\compressed"
+
+
+Grabar stream RTSP en disco
+ffmpeg -rtsp_transport tcp -i rtsp://192.168.1.222:8554/cam -c copy -f segment -segment_time 600 rec_%d.mp4
+o
+ffmpeg -i rtsp://192.168.1.222:8554/cam -o rec1.mp4
