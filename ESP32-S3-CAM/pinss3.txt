@@ -1,0 +1,24 @@
+I recently bought a crappy S3 Wrover clone, I cant make it to connect to wifi and I'm about to torch it. But in contact with the seller they gave me some files to learn to use it properly (which i can't) an one of them is a a modified Sketch for the CameraWeb
+Server, but has the camera pinout added. Since Eloquent is written different I took the liberty to parse the pins from one library to the other. And here it is:
+
+```
+    void esps3() {
+    pins.d0 = 5;
+    pins.d1 = 3;
+    pins.d2 = 2;
+    pins.d3 = 4;
+    pins.d4 = 6;
+    pins.d5 = 8;
+    pins.d6 = 9;
+    pins.d7 = 11;
+    pins.xclk = 10;
+    pins.pclk = 7;
+    pins.vsync = 13;
+    pins.href = 12;
+    pins.sccb_sda = 21;
+    pins.sccb_scl = 14;
+    pins.pwdn = -1;
+    pins.reset = -1;
+    pins.flashlight = 34;
+    }
+```
