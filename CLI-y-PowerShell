@@ -29,3 +29,23 @@ move /*/* to ./
 // borrar contenidos sin vborrar el folder
 rm -rf /path/to/dir/* 
 
+grep -l /s96x96/ * | xargs -I{} mv {} ./move
+Para encontrar un texto en archivos y moverlo a otro lado
+
+Open -a "Sacalapp.app"
+(Abre una app que este en aplicaciones... aunque puede que con las comillas y un Absolute Path pueda cargar cualquier app... sin comillas y sin .app abre las del cajon)
+
+Create folder and resize JPGS
+mkdir -p resized && sips -Z 640 *.jpg --out resized/
+
+Capturar Stream de MJPEG
+ffmpeg -i http://192.168.1.4:8081 -an -vcodec mjpeg  video1.avi
+
+
+# Crear un entorno virtual para correr los .py
+python3 -m venv .venv
+source .venv/bin/activate
+python3 NOMRE.py
+
+#bash para encargar videos secuenciales y juntarlos en un MP4
+download.sh URL_BASE 0 1000 DIRECTORIO
