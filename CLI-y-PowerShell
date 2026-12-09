@@ -1,0 +1,31 @@
+Aca van recomendaciones
+# Remove files but keeping folder structure
+find "/sdcard/ANYFOLDER/ORSUB" -type f -delete
+
+# Create an ISO for each folder (usiung piso.exe PowerISO commandline tool)
+set %piso%="C:\Program Files\PowerISO\piso.exe"
+for /f "usebackq" %a in (`dir /b /ad`) do %piso% create -o %a.iso -add .\%a /
+
+# Create ISO from DVD Drive
+"C:\Program Files\PowerISO\piso.exe" make-image F: -o G:\Digital\Lunix_0.iso
+
+PowerShell REnameFolder t ofirst file
+# Get folders to be renamed
+$Folders = Get-ChildItem -Path "C:\Path\To\Main\Folder" -Directory
+
+# Loop over each folder
+foreach ($Folder in $Folders) {
+   # Get the .3ds file inside
+   $File = Get-ChildItem -Path $Folder.Fullname -Filter "*.jpg" | Sort-Object -Property Name | Select-Object -First 1
+
+   # Rename the folder (-WhatIf added so you can test. Remove it when you're ready to rename)
+   Rename-Item -Path $Folder.Fullname -NewName $File.Basename -WhatIf
+}
+
+# Move Files from subdirectory to parent:
+move /*/* to ./
+
+
+// borrar contenidos sin vborrar el folder
+rm -rf /path/to/dir/* 
+
