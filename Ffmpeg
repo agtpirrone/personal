@@ -1,1 +1,12 @@
 comandos utiles para ffmpeg
+FFMPEG Merge Audio Video
+ffmpeg -i input_video.mp4 -i input_audio.mp3 -c:v copy -c:a aac -map 0:v:0 -map 1:a:0 output.mp4
+
+Trim from time to time 
+ffmpeg -ss 00:01:30 -i input.mp4 -to 00:04:05 -c copy output.mp4
+
+# FF Create MP4 from JPG and MP3
+ffmpeg -loop 1 -i image.jpg -i audio.mp3 -c:v libx264 -tune stillimage -c:a copy -pix_fmt yuv420p -shortest output.mp4
+
+# FFMpeg concat files (el file.txt debe ser una linea por archivo asi: file 'video.mp4')
+ ffmpeg -f concat -safe 0 -i files.txt -c copy AB_P.mp4  
